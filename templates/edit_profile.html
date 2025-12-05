@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-10">
+    <div class="card border-info">
+      <div class="card-header">
+        <h2>Create / Edit Your Profile</h2>
+      </div>
+      <div class="card-body">
+        <p class="text-muted">This profile will be attached to all your job applications. Keep it up to date!</p>
+        
+        <form method="POST" action="{{ url_for('profile') }}">
+          
+          <h4>Personal Details</h4>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="full_name" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="full_name" name="full_name" value="{{ profile.full_name or '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" name="email" value="{{ profile.email or '' }}">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input type="text" class="form-control" id="phone" name="phone" value="{{ profile.phone or '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="location" class="form-label">Location</label>
+              <input type="text" class="form-control" id="location" name="location" value="{{ profile.location or '' }}">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="linkedin" class="form-label">LinkedIn Profile URL</label>
+              <input type="text" class="form-control" id="linkedin" name="linkedin" value="{{ profile.linkedin or '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="portfolio" class="form-label">Portfolio / GitHub URL</label>
+              <input type="text" class="form-control" id="portfolio" name="portfolio" value="{{ profile.portfolio or '' }}">
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <h4>Education</h4>
+          <div class="row">
+            <div class="col-md-12 mb-3">
+              <label for="education" class="form-label">Degree (e.g., B.Tech in Computer Science)</label>
+              <input type="text" class="form-control" id="education" name="education" value="{{ profile.education or '' }}">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-8 mb-3">
+              <label for="college" class="form-label">College / University</label>
+              <input type="text" class="form-control" id="college" name="college" value="{{ profile.college or '' }}">
+            </div>
+            <div class="col-md-4 mb-3">
+              <label for="grad_year" class="form-label">Graduation Year</label>
+              <input type="number" class="form-control" id="grad_year" name="grad_year" value="{{ profile.grad_year or '' }}">
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <h4>Most Recent Experience</h4>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="recent_role" class="form-label">Recent Role (e.g., Software Engineer Intern)</label>
+              <input type="text" class="form-control" id="recent_role" name="recent_role" value="{{ profile.recent_role or '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="company" class="form-label">Company</label>
+              <input type="text" class="form-control" id="company" name="company" value="{{ profile.company or '' }}">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="duration" class="form-label">Duration (e.g., June 2024 – August 2025)</label>
+            <input type="text" class="form-control" id="duration" name="duration" value="{{ profile.duration or '' }}">
+          </div>
+          <div class="mb-3">
+            <label for="responsibilities" class="form-label">Key Responsibilities</label>
+            <textarea class="form-control" id="responsibilities" name="responsibilities" rows="4">{{ profile.responsibilities or '' }}</textarea>
+          </div>
+
+          <hr class="my-4">
+
+          <h4>Skills & Objective</h4>
+          <div class="mb-3">
+            <label for="skills" class="form-label">Skills (Comma-separated)</label>
+            <textarea class="form-control" id="skills" name="skills" rows="3">{{ profile.skills or '' }}</textarea>
+          </div>
+          <div class="mb-3">
+            <label for="career_objective" class="form-label">Career Objective</label>
+            <textarea class="form-control" id="career_objective" name="career_objective" rows="4">{{ profile.career_objective or '' }}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Save Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Job Details{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <div class="card border-primary">
+      <div class="card-header">
+        <h2 class="mb-0">{{ job.job_title }}</h2>
+      </div>
+      <div class="card-body">
+        <h5 class="card-title">{{ job.company_name }}</h5>
+        <p class="card-text"><strong>Location:</strong> {{ job.location }}</p>
+        <p class="card-text"><strong>Job Type:</strong> {{ job.job_type }}</p>
+        <p class="card-text"><strong>Salary:</strong> {{ job.salary_range or 'N/A' }}</p>
+        <p class="card-text"><strong>Experience:</strong> {{ job.experience or 'N/A' }}</p>
+        <p class="card-text"><strong>Skills:</strong> {{ job.skills_required }}</p>
+        <p class="card-text"><strong>Deadline:</strong> {{ job.application_deadline or 'N/A' }}</p>
+        
+        <hr>
+        
+        <h5 class="card-title">Full Description</h5>
+        <p class="card-text" style="white-space: pre-wrap;">{{ job.job_description | safe }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-5">
+    <div class="card border-success">
+      <div class="card-header">
+        <h4 class="mb-0">Apply Now</h4>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('apply_job') }}" enctype="multipart/form-data">
+          
+          <input type="hidden" name="job_id" value="{{ job.job_id }}">
+
+          <div class="mb-3">
+            <label for="csv_file" class="form-label">Upload Your CV/Profile (CSV File):</label>
+            <input class="form-control" type="file" id="csv_file" name="csv_file" accept=".csv" required>
+            <small class="form-text text-muted">This will update your saved profile.</small>
+          </div>
+
+          <div class="mb-3">
+            <label for="resume_path" class="form-label">Resume Path (Optional):</label>
+            <input type="text" class="form-control" id="resume_path" name="resume_path" placeholder="e.g., link to your online resume">
+          </div>
+
+          <div class="mb-3">
+            <label for="cover_letter" class="form-label">Cover Letter (Optional):</label>
+            <textarea class="form-control" id="cover_letter" name="cover_letter" rows="5"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

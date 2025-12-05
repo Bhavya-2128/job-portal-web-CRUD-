@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Create Employer Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card border-info">
+      <div class="card-header">
+        <h2>Create Your Employer Profile</h2>
+        <p class="mb-0">You must complete this profile to post jobs.</p>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('create_employer_profile') }}">
+          
+          <div class="mb-3">
+            <label for="company_name" class="form-label">Company Name:</label>
+            <input type="text" class="form-control" id="company_name" name="company_name" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="employer_name" class="form-label">Your Name (Contact Person):</label>
+            <input type="text" class="form-control" id="employer_name" name="employer_name" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Public Contact Email:</label>
+            <input type="email" class="form-control" id="email" name="email" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="phone_no" class="form-label">Contact Phone:</label>
+            <input type="text" class="form-control" id="phone_no" name="phone_no" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="industry" class="form-label">Industry:</label>
+            <input type="text" class="form-control" id="industry" name="industry" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-label">Location:</label>
+            <input type="text" class="form-control" id="location" name="location" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="company_size" class="form-label">Company Size:</label>
+            <input type="text" class="form-control" id="company_size" name="company_size" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Create Profile</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

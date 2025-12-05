@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Manage My Jobs{% endblock %}
+
+{% block content %}
+  <div class="card border-primary">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h2>Manage My Job Postings</h2>
+      <a href="{{ url_for('post_job') }}" class="btn btn-success">Post New Job</a>
+    </div>
+    <div class="card-body">
+      {% if jobs %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Job ID</th>
+                <th scope="col">Job Title</th>
+                <th scope="col">Job For</th>
+                <th scope="col">Location</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for job in jobs %}
+              <tr>
+                <td>{{ job.job_id }}</td>
+                <td>{{ job.job_title }}</td>
+                <td><span class="badge bg-primary">{{ job.job_for }}</span></td>
+                <td>{{ job.location }}</td>
+                <td>
+                  <a href="{{ url_for('update_job', job_id=job.job_id) }}" class="btn btn-warning btn-sm">
+                    Update
+                  </a>
+                  
+                  <form method="POST" action="{{ url_for('delete_job', job_id=job.job_id) }}" style="display: inline;" 
+                        onsubmit="return confirm('Are you sure you want to delete this job? This will move it to the recycle bin.');">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info">
+          You have not posted any jobs yet.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

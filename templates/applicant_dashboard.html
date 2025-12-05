@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ session.user_type }} Dashboard{% endblock %}
+
+{% block content %}
+  <h2>{{ session.user_type }} Dashboard</h2>
+  <p>Welcome, {{ session.username }}!</p>
+  
+  <div class="list-group">
+    <a href="{{ url_for('profile') }}" class="list-group-item list-group-item-action">Create/Edit My Profile</a>
+    <a href="{{ url_for('search_jobs') }}" class="list-group-item list-group-item-action">Search & Apply for Jobs</a>
+    <a href="{{ url_for('my_applications') }}" class="list-group-item list-group-item-action">View My Application Status</a>
+  </div>
+{% endblock %}

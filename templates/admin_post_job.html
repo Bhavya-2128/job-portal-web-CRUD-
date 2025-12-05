@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}Admin - Post Job{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card border-primary">
+      <div class="card-header">
+        <h2>Admin Job Posting</h2>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('admin_post_job') }}">
+          
+          <div class="mb-3">
+            <label class="form-label">1. How are you posting this job?</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="post_as" id="post_common" value="common" checked>
+              <label class="form-check-label" for="post_common">
+                As a "Common" Job (for Interns/Freelancers)
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="post_as" id="post_specific" value="specific">
+              <label class="form-check-label" for="post_specific">
+                On behalf of a "Specific Employer" (for Job Seekers)
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-3" id="employer-id-group" style="display: none;">
+            <label for="employer_id" class="form-label">Employer ID:</label>
+            <input type="number" class="form-control" id="employer_id" name="employer_id">
+          </div>
+
+          <div class="mb-3">
+            <label for="job_for" class="form-label">2. Who is this job for?</label>
+            <select class="form-select" id="job_for" name="job_for" required>
+              <option value="Job Seeker">Job Seeker</option>
+              <option value="Internship">Internship</option>
+              <option value="Freelancer">Freelancer</option>
+            </select>
+            <small class="form-text text-muted">Note: "Job Seeker" option is usually for a "Specific Employer".</small>
+          </div>
+
+          <hr>
+          <h4 class="mb-3">3. Job Details</h4>
+
+          <div class="mb-3">
+            <label for="title" class="form-label">Job Title:</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="skills" class="form-label">Skills (comma-separated):</label>
+            <input type="text" class="form-control" id="skills" name="skills" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="job_type" class="form-label">Job Type:</label>
+            <select class="form-select" id="job_type" name="job_type" required>
+              <option value="Full-Time">Full-Time</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-label">Location:</label>
+            <input type="text" class="form-control" id="location" name="location" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="salary" class="form-label">Salary (Optional):</label>
+            <input type="text" class="form-control" id="salary" name="salary">
+          </div>
+
+          <div class="mb-3">
+            <label for="experience" class="form-label">Experience (Optional):</label>
+            <input type="text" class="form-control" id="experience" name="experience">
+          </div>
+
+          <div class="mb-3">
+            <label for="deadline" class="form-label">Deadline (Optional, YYYY-MM-DD):</label>
+            <input type="text" class="form-control" id="deadline" name="deadline">
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description:</label>
+            <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Post Job</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const postCommon = document.getElementById("post_common");
+    const postSpecific = document.getElementById("post_specific");
+    const employerIdGroup = document.getElementById("employer-id-group");
+
+    function toggleEmployerId() {
+      if (postSpecific.checked) {
+        employerIdGroup.style.display = "block";
+      } else {
+        employerIdGroup.style.display = "none";
+      }
+    }
+
+    // Add listeners to both radio buttons
+    postCommon.addEventListener("change", toggleEmployerId);
+    postSpecific.addEventListener("change", toggleEmployerId);
+
+    // Run on load to set initial state
+    toggleEmployerId();
+  });
+</script>
+
+{% endblock %}

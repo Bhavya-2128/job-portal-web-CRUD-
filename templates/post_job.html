@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Post Job{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card border-success">
+      <div class="card-header">
+        <h2>Post a New Job or Project</h2>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('post_job') }}">
+          
+          <div class="mb-3">
+            <label for="job_for" class="form-label">Who is this job for?</label>
+            <select class="form-select" id="job_for" name="job_for" required>
+              <option value="Job Seeker">Job Seeker</option>
+              <option value="Internship">Internship</option>
+              <option value="Freelancer">Freelancer</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="title" class="form-label">Job Title:</label>
+            <input type="text" class="form-control" id="title" name="title" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="skills" class="form-label">Skills (comma-separated):</label>
+            <input type="text" class="form-control" id="skills" name="skills" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="job_type" class="form-label">Job Type:</label>
+            <select class="form-select" id="job_type" name="job_type" required>
+              <option value="Full-Time">Full-Time</option>
+              <option value="Part-Time">Part-Time</option>
+              <option value="Contract">Contract</option>
+              <option value="Internship">Internship</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-label">Location:</label>
+            <input type="text" class="form-control" id="location" name="location" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="salary" class="form-label">Salary (Optional):</label>
+            <input type="text" class="form-control" id="salary" name="salary">
+          </div>
+
+          <div class="mb-3">
+            <label for="experience" class="form-label">Experience (Optional):</label>
+            <input type="text" class="form-control" id="experience" name="experience">
+          </div>
+
+          <div class="mb-3">
+            <label for="deadline" class="form-label">Deadline (Optional, YYYY-MM-DD):</label>
+            <input type="text" class="form-control" id="deadline" name="deadline">
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description:</label>
+            <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Post This Job</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

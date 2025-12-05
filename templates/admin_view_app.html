@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}View Application{% endblock %}
+
+{% block content %}
+  <div class="card border-info">
+    <div class="card-header">
+      <h2>Applicant Profile: {{ app.username }}</h2>
+      <h5 class="text-muted">Applying for: {{ app.job_title }} (Status: {{ app.status }})</h5>
+    </div>
+    <div class="card-body">
+      
+      <h4 class="mb-3">Application Details</h4>
+      <p><strong>Resume Path (from CSV):</strong> {{ app.resume_path or 'N/A' }}</p>
+      <p><strong>Cover Letter:</strong> {{ app.cover_letter or 'N/A' }}</p>
+      <hr>
+
+      {% if cv %}
+        <h4 class="mb-3">Personal Details</h4>
+        <div class="row">
+          <div class="col-md-6">
+            <p><strong>Full Name:</strong> {{ cv.full_name or 'N/A' }}</p>
+            <p><strong>Email:</strong> {{ cv.email or 'N/A' }}</p>
+            <p><strong>Phone:</strong> {{ cv.phone or 'N/A' }}</p>
+            <p><strong>Location:</strong> {{ cv.location or 'N/A' }}</p>
+          </div>
+          <div class="col-md-6">
+            <p><strong>LinkedIn:</strong> <a href="{{ cv.linkedin }}" target="_blank">{{ cv.linkedin or 'N/A' }}</a></p>
+            <p><strong>Portfolio/GitHub:</strong> <a href="{{ cv.portfolio }}" target="_blank">{{ cv.portfolio or 'N/A' }}</a></p>
+          </div>
+        </div>
+        
+        <hr>
+        
+        <h4>Education</h4>
+        <p><strong>Degree:</strong> {{ cv.education or 'N/A' }}</p>
+        <p><strong>College/University:</strong> {{ cv.college or 'N/A' }}</p>
+        <p><strong>Graduation Year:</strong> {{ cv.grad_year or 'N/A' }}</p>
+
+        <hr>
+
+        <h4>Work Experience</h4>
+        <p><strong>Most Recent Role:</strong> {{ cv.recent_role or 'N/A' }}</p>
+        <p><strong>Company:</strong> {{ cv.company or 'N/A' }}</p>
+        <p><strong>Duration:</strong> {{ cv.duration or 'N/A' }}</p>
+        <p><strong>Key Responsibilities:</strong><br>
+           <span style="white-space: pre-wrap;">{{ cv.responsibilities or 'N/A' }}</span>
+        </p>
+
+        <hr>
+
+        <h4>Skills & Objective</h4>
+        <p><strong>Skills:</strong><br>
+           <span style="white-space: pre-wrap;">{{ cv.skills or 'N/A' }}</span>
+        </p>
+        <p><strong>Career Objective:</strong><br>
+           <span style="white-space: pre-wrap;">{{ cv.career_objective or 'N/A' }}</span>
+        </p>
+
+      {% else %}
+        <div class="alert alert-warning">
+          This applicant ({{ app.username }}) has not created a profile yet.
+        </div>
+      {% endif %}
+
+      <hr>
+
+      <div class="card border-success mt-4">
+        <div class="card-header">Take Action</div>
+        <div class="card-body">
+          <p>Current Status: <strong>{{ app.status }}</strong></p>
+          <form method="POST" action="{{ request.url }}">
+            <div class="mb-3">
+              <label for="status" class="form-label">Update Status:</label>
+              <select class="form-select" name="status">
+                <option value="Approved">Approve</option>
+                <option value="Rejected">Reject</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success">Submit Action</button>
+          </form>
+        </div>
+      </div>
+      
+      <a href="{{ url_for('admin_manage_applications') }}" class="btn btn-secondary mt-3">Back to Applications</a>
+    </div>
+  </div>
+{% endblock %}

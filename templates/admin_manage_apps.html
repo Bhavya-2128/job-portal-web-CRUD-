@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Manage Applications{% endblock %}
+
+{% block content %}
+  <div class="card border-primary">
+    <div class="card-header">
+      <h2>Manage Pending Applications</h2>
+    </div>
+    <div class="card-body">
+      {% if applications %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">App ID</th>
+                <th scope="col">Applicant</th>
+                <th scope="col">Job Title</th>
+                <th scope="col">Job ID</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in applications %}
+              <tr>
+                <td>{{ app.application_id }}</td>
+                <td>{{ app.username }}</td>
+                <td>{{ app.job_title }}</td>
+                <td>{{ app.job_id }}</td>
+                <td>
+                  <a href="{{ url_for('admin_view_application', app_id=app.application_id) }}" class="btn btn-primary btn-sm">
+                    View / Action
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info">
+          There are no pending applications at this time.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

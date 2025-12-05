@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+  <div class="card border-primary">
+    <div class="card-header">
+      <h2>Manage All Users</h2>
+    </div>
+    <div class="card-body">
+      {% if users %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">User ID</th>
+                <th scope="col">Username</th>
+                <th scope="col">Email</th>
+                <th scope="col">User Type</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in users %}
+              <tr>
+                <td>{{ user.user_id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td><span class="badge bg-info">{{ user.user_type }}</span></td>
+                <td>
+                  <a href="{{ url_for('admin_update_user', user_id=user.user_id) }}" class="btn btn-warning btn-sm">
+                    Update
+                  </a>
+                  
+                  <form method="POST" action="{{ url_for('admin_delete_user', user_id=user.user_id) }}" style="display: inline;" 
+                        onsubmit="return confirm('Are you sure you want to delete this user? This cannot be undone.');">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info">
+          There are no other users in the system.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

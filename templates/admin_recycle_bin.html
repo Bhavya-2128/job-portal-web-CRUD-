@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Recycle Bin{% endblock %}
+
+{% block content %}
+  <h2>Recycle Bin</h2>
+  <p>Here you can restore deleted users or jobs. Restoring a user will also restore their profile, applications, and any jobs they posted.</p>
+
+  <ul class="nav nav-tabs" id="recycleBinTab" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="deleted-users-tab" data-bs-toggle="tab" data-bs-target="#deleted-users" type="button" role="tab" aria-controls="deleted-users" aria-selected="true">
+        Deleted Users
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="deleted-jobs-tab" data-bs-toggle="tab" data-bs-target="#deleted-jobs" type="button" role="tab" aria-controls="deleted-jobs" aria-selected="false">
+        Deleted Jobs
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="recycleBinTabContent">
+    
+    <div class="tab-pane fade show active" id="deleted-users" role="tabpanel" aria-labelledby="deleted-users-tab">
+      <div class="card border-danger mt-3">
+        <div class="card-body">
+          <h4 class="card-title">Deleted Users</h4>
+          {% if users %}
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">User ID</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">User Type</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for user in users %}
+                  <tr>
+                    <td>{{ user.user_id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td><span class="badge bg-secondary">{{ user.user_type }}</span></td>
+                    <td>
+                      <form method="POST" action="{{ url_for('admin_restore_user', user_id=user.user_id) }}" style="display: inline;">
+                        <button type="submit" class="btn btn-success btn-sm">Restore</button>
+                      </form>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="alert alert-info">
+              The user recycle bin is empty.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="deleted-jobs" role="tabpanel" aria-labelledby="deleted-jobs-tab">
+      <div class="card border-danger mt-3">
+        <div class="card-body">
+          <h4 class="card-title">Deleted Jobs</h4>
+          {% if jobs %}
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th scope="col">Job ID</th>
+                    <th scope="col">Job Title</th>
+                    <th scope-cal">Company</th>
+                    <th scope="col">Job For</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for job in jobs %}
+                  <tr>
+                    <td>{{ job.job_id }}</td>
+                    <td>{{ job.job_title }}</td>
+                    <td>{{ job.company_name }}</td>
+                    <td><span class="badge bg-secondary">{{ job.job_for }}</span></td>
+                    <td>
+                      <form method="POST" action="{{ url_for('admin_restore_job', job_id=job.job_id) }}" style="display: inline;">
+                        <button type="submit" class="btn btn-success btn-sm">Restore</button>
+                      </form>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="alert alert-info">
+              The job recycle bin is empty.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Employer Dashboard{% endblock %}
+{% block content %}
+  <h2>Employer Dashboard</h2>
+  <p>Welcome, {{ session.username }}! (Employer ID: {{ session.employer_id }})</p>
+  
+  <div class="list-group">
+    <a href="{{ url_for('post_job') }}" class="list-group-item list-group-item-action">Post a New Job/Project</a>
+    <a href="{{ url_for('manage_employer_jobs') }}" class="list-group-item list-group-item-action">Update or Delete My Job Postings</a>
+    <a href="{{ url_for('employer_applications') }}" class="list-group-item list-group-item-action">View Application Status</a>
+    <a href="{{ url_for('employer_admin_jobs') }}" class="list-group-item list-group-item-action">View Admin-Posted Jobs</a>
+  </div>
+{% endblock %}

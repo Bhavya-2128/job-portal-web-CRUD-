@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+  <h2>Admin Dashboard</h2>
+  <p>Welcome, {{ session.username }}! You are an Admin.</p>
+
+  <div class="row">
+    <div class="col-md-3">
+      <div class="card text-white bg-primary mb-3">
+        <div class="card-header">Total Users</div>
+        <div class="card-body">
+          <h4 class="card-title">{{ stats.total_users or 0 }}</h4>
+          <p class="card-text">(Excluding Admin)</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-secondary mb-3">
+        <div class="card-header">Total Jobs</div>
+        <div class="card-body">
+          <h4 class="card-title">{{ stats.total_jobs or 0 }}</h4>
+          <p class="card-text">All Active Listings</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-info mb-3">
+        <div class="card-header">Employers</div>
+        <div class="card-body">
+          <h4 class="card-title">{{ stats.total_employers or 0 }}</h4>
+          <p class="card-text">Registered Companies</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-white bg-warning mb-3">
+        <div class="card-header">Pending Apps</div>
+        <div class="card-body">
+          <h4 class="card-title">{{ stats.pending_apps or 0 }}</h4>
+          <p class="card-text">Awaiting Review</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <hr>
+  
+  <div class="list-group">
+    <a href="{{ url_for('admin_post_job') }}" class="list-group-item list-group-item-action">Post a New Job</a>
+    <a href="{{ url_for('admin_view_jobs') }}" class="list-group-item list-group-item-action">View/Delete Job Listings</a>
+    <a href="{{ url_for('admin_manage_users') }}" class="list-group-item list-group-item-action">Update/Delete Users</a>
+    <a href="{{ url_for('admin_manage_applications') }}" class="list-group-item list-group-item-action">Manage Pending Applications</a>
+    <a href="{{ url_for('admin_add_user') }}" class="list-group-item list-group-item-action">Add a New User</a>
+    <a href="{{ url_for('admin_recycle_bin') }}" class="list-group-item list-group-item-action list-group-item-warning">View Recycle Bin</a>
+  </div>
+{% endblock %}

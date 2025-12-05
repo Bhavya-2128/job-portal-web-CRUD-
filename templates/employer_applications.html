@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Application Status{% endblock %}
+
+{% block content %}
+  <div class="card border-primary">
+    <div class="card-header">
+      <h2>Applications for Your Jobs</h2>
+    </div>
+    <div class="card-body">
+      {% if applications %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Job Title</th>
+                <th scope="col">Applicant</th>
+                <th scope="col">Status</th>
+                <th scope="col">View Profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in applications %}
+              <tr>
+                <td>{{ app.job_title }}</td>
+                <td>{{ app.username }}</td>
+                <td>
+                  {% if app.status == 'Approved' %}
+                    <span class="badge bg-success">{{ app.status }}</span>
+                  {% elif app.status == 'Rejected' %}
+                    <span class="badge bg-danger">{{ app.status }}</span>
+                  {% else %}
+                    <span class="badge bg-warning">{{ app.status }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{{ url_for('employer_view_application', app_id=app.application_id) }}" class="btn btn-info btn-sm">
+                    View Profile
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info">
+          You have no applications for your jobs yet.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

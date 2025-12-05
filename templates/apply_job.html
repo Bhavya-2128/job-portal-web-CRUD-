@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Apply for Job{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card border-success">
+      <div class="card-header">
+        <h2>Apply for a Job</h2>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('apply_job') }}" enctype="multipart/form-data">
+          
+          <div class="mb-3">
+            <label for="job_id" class="form-label">Job ID:</label>
+            <input type="number" class="form-control" id="job_id" name="job_id" value="{{ job_id or '' }}" required>
+            <small class="form-text text-muted">Find the Job ID from the "Search Jobs" page.</small>
+          </div>
+
+          <div class="mb-3">
+            <label for="csv_file" class="form-label">Upload Your CV/Profile (CSV File):</label>
+            <input class="form-control" type="file" id="csv_file" name="csv_file" accept=".csv" required>
+            <small class="form-text text-muted">This will update your saved profile.</small>
+          </div>
+
+          <div class="mb-3">
+            <label for="resume_path" class="form-label">Resume Path (Optional):</label>
+            <input type="text" class="form-control" id="resume_path" name="resume_path" placeholder="e.g., link to your online resume">
+          </div>
+
+          <div class="mb-3">
+            <label for="cover_letter" class="form-label">Cover Letter (Optional):</label>
+            <textarea class="form-control" id="cover_letter" name="cover_letter" rows="5"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Submit Application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

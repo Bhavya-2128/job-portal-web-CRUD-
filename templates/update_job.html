@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Update Job{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card border-warning">
+      <div class="card-header">
+        <h2>Update Job: {{ job.job_title }}</h2>
+      </div>
+      <div class="card-body">
+        <form method="POST" action="{{ url_for('update_job', job_id=job.job_id) }}">
+          
+          <div class="mb-3">
+            <label for="job_for" class="form-label">Job For:</label>
+            <select class="form-select" id="job_for" name="job_for" required>
+              {% set types = ["Job Seeker", "Internship", "Freelancer"] %}
+              {% for type in types %}
+                <option value="{{ type }}" {% if job.job_for == type %}selected{% endif %}>
+                  {{ type }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="title" class="form-label">Job Title:</label>
+            <input type="text" class="form-control" id="title" name="title" value="{{ job.job_title }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="skills" class="form-label">Skills (comma-separated):</label>
+            <input type="text" class="form-control" id="skills" name="skills" value="{{ job.skills_required }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="job_type" class="form-label">Job Type:</label>
+            <select class="form-select" id="job_type" name="job_type" required>
+              {% set types = ["Full-Time", "Part-Time", "Contract", "Internship"] %}
+              {% for type in types %}
+                <option value="{{ type }}" {% if job.job_type == type %}selected{% endif %}>
+                  {{ type }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="location" class="form-label">Location:</label>
+            <input type="text" class="form-control" id="location" name="location" value="{{ job.location }}" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="salary" class="form-label">Salary (Optional):</label>
+            <input type="text" class="form-control" id="salary" name="salary" value="{{ job.salary_range or '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="experience" class="form-label">Experience (Optional):</label>
+            <input type="text" class="form-control" id="experience" name="experience" value="{{ job.experience or '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="deadline" class="form-label">Deadline (Optional, YYYY-MM-DD):</label>
+            <input type="text" class="form-control" id="deadline" name="deadline" value="{{ job.application_deadline or '' }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Description:</label>
+            <textarea class="form-control" id="description" name="description" rows="5" required>{{ job.job_description }}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-warning w-100">Save Changes</button>
+          <a href="{{ url_for('manage_employer_jobs') }}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

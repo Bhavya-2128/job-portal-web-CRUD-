@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+
+{% block content %}
+  <div class="card border-primary">
+    <div class="card-header">
+      <h2>My Application Status</h2>
+    </div>
+    <div class="card-body">
+      {% if applications %}
+        <div class="table-responsive">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th scope="col">Job Title</th>
+                <th scope="col">Status</th>
+                <th scope="col">Application ID</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for app in applications %}
+              <tr>
+                <td>{{ app.job_title }}</td>
+                <td>
+                  {% if app.status == 'Approved' %}
+                    <span class="badge bg-success">{{ app.status }}</span>
+                  {% elif app.status == 'Rejected' %}
+                    <span class="badge bg-danger">{{ app.status }}</span>
+                  {% else %}
+                    <span class="badge bg-warning">{{ app.status }}</span>
+                  {% endif %}
+                </td>
+                <td>{{ app.application_id }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="alert alert-info">
+          You have not submitted any applications yet.
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
